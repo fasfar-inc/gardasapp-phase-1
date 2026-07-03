@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "GARDAŞ",
+    "slug": "gardas",
+    "scheme": "gardas",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#002AA8"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.gardas.mobile",
+      "associatedDomains": [
+        "applinks:gardas.app"
+      ],
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "GARDAŞ lets you choose an optional profile photo.",
+        "NSCameraUsageDescription": "GARDAŞ uses the camera when you add photos or prepare future calling features.",
+        "NSMicrophoneUsageDescription": "GARDAŞ uses the microphone for future voice messages and calling features."
+      }
+    },
+    "android": {
+      "package": "app.gardas.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#002AA8"
+      },
+      "permissions": [
+        "READ_MEDIA_IMAGES",
+        "CAMERA"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "gardas.app",
+              "pathPrefix": "/auth/callback"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image-picker"
+    ],
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}
