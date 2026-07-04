@@ -50,7 +50,7 @@ export default function CreateProfileScreen() {
         avatar_url: avatarUrl,
         phone: params.channel === "phone" ? params.destination ?? null : null,
         email: params.channel === "email" ? params.destination ?? null : null,
-        bio: "Hey there! I am using GARDAŞ",
+        bio: "Available for private chats.",
         last_seen_at: new Date().toISOString()
       });
       await completeAuth(profile);
@@ -67,7 +67,7 @@ export default function CreateProfileScreen() {
       <View style={styles.content}>
         <View style={styles.copy}>
           <Text style={styles.title}>Create your profile</Text>
-          <Text style={styles.subtitle}>Add a name and optional photo</Text>
+          <Text style={styles.subtitle}>Add your name and an optional photo.</Text>
         </View>
         <Pressable onPress={pickPhoto} style={styles.photoWrap}>
           {photoUri ? <Image source={{ uri: photoUri }} style={styles.photo} /> : <View style={styles.placeholder} />}
@@ -96,12 +96,14 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontSize: 22,
+    fontSize: 24,
+    lineHeight: 30,
     fontWeight: "900"
   },
   subtitle: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: "700"
   },
   photoWrap: {

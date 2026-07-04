@@ -50,12 +50,14 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontSize: 17,
-    fontWeight: "800"
+    fontSize: 18,
+    lineHeight: 23,
+    fontWeight: "900"
   },
   subtitle: {
     color: colors.success,
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: "700"
   },
   right: {

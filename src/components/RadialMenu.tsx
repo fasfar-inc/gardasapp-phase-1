@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { ContactRound, Settings, User, UserPlus } from "lucide-react-native";
+import { ContactRound, Gamepad2, Settings, User, UserPlus } from "lucide-react-native";
 import { router } from "expo-router";
 import { colors, radius, shadow } from "@/theme";
 
@@ -9,10 +9,11 @@ type RadialMenuProps = {
 };
 
 const items = [
-  { label: "Profile", icon: User, href: "/(app)/profile", style: { left: "50%", bottom: 188, marginLeft: -40 } },
-  { label: "Settings", icon: Settings, href: "/(app)/settings", style: { left: 54, bottom: 118 } },
-  { label: "Contacts", icon: ContactRound, href: "/(app)/contacts", style: { right: 54, bottom: 118 } },
-  { label: "Add / Invite\nFriends", icon: UserPlus, href: "/(app)/invite", style: { left: "50%", bottom: 48, marginLeft: -40 } }
+  { label: "Profile", icon: User, href: "/(app)/profile", style: { left: "50%", bottom: 212, marginLeft: -40 } },
+  { label: "Runner", icon: Gamepad2, href: "/(app)/game", style: { right: 48, bottom: 156 } },
+  { label: "Settings", icon: Settings, href: "/(app)/settings", style: { left: 48, bottom: 156 } },
+  { label: "Contacts", icon: ContactRound, href: "/(app)/contacts", style: { right: 48, bottom: 76 } },
+  { label: "Invite", icon: UserPlus, href: "/(app)/invite", style: { left: 48, bottom: 76 } }
 ] as const;
 
 export function RadialMenu({ visible, onClose }: RadialMenuProps) {
@@ -72,4 +73,3 @@ const styles = StyleSheet.create({
     textAlign: "center"
   }
 });
-

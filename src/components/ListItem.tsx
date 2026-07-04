@@ -47,16 +47,17 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.ink,
-    fontSize: 15,
+    fontSize: 15.5,
+    lineHeight: 21,
     fontWeight: "800"
   },
   subtitle: {
     color: colors.muted,
     fontSize: 13,
+    lineHeight: 18,
     fontWeight: "600"
   },
   danger: {
     color: colors.danger
   }
 });
-

@@ -32,7 +32,8 @@ const styles = StyleSheet.create({
   label: {
     color: colors.slate,
     fontSize: 13,
-    fontWeight: "700"
+    lineHeight: 18,
+    fontWeight: "800"
   },
   inputWrap: {
     minHeight: 54,
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.ink,
     fontSize: 15,
-    fontWeight: "600"
+    lineHeight: 20,
+    fontWeight: "700"
   }
 });
-

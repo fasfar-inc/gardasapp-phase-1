@@ -30,8 +30,8 @@ export default function ProfileScreen() {
     }
   }, [editing, profile]);
 
-  const name = profile?.display_name ?? "GARDAŞ User";
-  const about = profile?.bio ?? "Hey there! I am using GARDAŞ";
+  const name = profile?.display_name ?? "GARDAŞ Member";
+  const about = profile?.bio ?? "Available for private chats.";
 
   async function handleAvatarPick() {
     if (!profile) {
@@ -126,15 +126,15 @@ export default function ProfileScreen() {
         <View style={styles.form}>
           <TextField label="Display name" value={displayName} onChangeText={setDisplayName} placeholder="Your name" />
           <TextField label="Username" value={username} onChangeText={setUsername} placeholder="username" />
-          <TextField label="About" value={bio} onChangeText={setBio} placeholder="Write a short bio" />
-          <AppButton title="Save Profile" icon={<Check color={colors.surface} size={18} />} loading={saving} onPress={handleSave} />
+          <TextField label="Bio" value={bio} onChangeText={setBio} placeholder="A short line about you" />
+          <AppButton title="Save profile" icon={<Check color={colors.surface} size={18} />} loading={saving} onPress={handleSave} />
         </View>
       ) : (
         <View style={styles.list}>
           <ListItem title="Username" subtitle={profile?.username ?? "Not set"} left={<User color={colors.blue} size={20} />} />
           <ListItem title="Phone" subtitle={profile?.phone ?? "Not set"} left={<Phone color={colors.blue} size={20} />} />
           <ListItem title="Email" subtitle={profile?.email ?? "Not set"} left={<Mail color={colors.blue} size={20} />} />
-          <ListItem title="About" subtitle={about} left={<Info color={colors.blue} size={20} />} />
+          <ListItem title="Bio" subtitle={about} left={<Info color={colors.blue} size={20} />} />
           <ListItem title="Last seen" subtitle={profile?.last_seen_at ?? "Now"} left={<Clock color={colors.blue} size={20} />} />
         </View>
       )}
@@ -166,15 +166,18 @@ const styles = StyleSheet.create({
   },
   name: {
     color: colors.ink,
-    fontSize: 24,
+    fontSize: 25,
+    lineHeight: 31,
     fontWeight: "900",
     marginTop: spacing.lg
   },
   bio: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
+    lineHeight: 20,
     fontWeight: "700",
-    marginTop: 6
+    marginTop: 6,
+    textAlign: "center"
   },
   form: {
     gap: spacing.lg

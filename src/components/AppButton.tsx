@@ -69,8 +69,8 @@ export function AppButton({ title, onPress, variant = "primary", icon, loading, 
 function getWebButtonStyle(variant: NonNullable<AppButtonProps["variant"]>, disabled: boolean): CSSProperties {
   return {
     width: "100%",
-    height: 56,
-    borderRadius: radius.sm,
+    height: 54,
+    borderRadius: radius.md,
     border: variant === "secondary" ? `1px solid ${colors.line}` : "0",
     backgroundColor: variant === "primary" ? colors.blue : variant === "secondary" ? colors.surface : "transparent",
     display: "flex",
@@ -85,8 +85,8 @@ function getWebButtonStyle(variant: NonNullable<AppButtonProps["variant"]>, disa
 
 const styles = StyleSheet.create({
   base: {
-    height: 56,
-    borderRadius: radius.sm,
+    height: 54,
+    borderRadius: radius.md,
     alignItems: "center",
     justifyContent: "center"
   },
@@ -115,7 +115,8 @@ const styles = StyleSheet.create({
   label: {
     color: colors.surface,
     fontSize: 15,
-    fontWeight: "700",
+    lineHeight: 20,
+    fontWeight: "800",
     textAlign: "center"
   },
   secondaryLabel: {

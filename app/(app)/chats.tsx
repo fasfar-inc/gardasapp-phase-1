@@ -58,7 +58,7 @@ export default function ChatsScreen() {
                 autoFocus
                 value={query}
                 onChangeText={setQuery}
-                placeholder="Search chats"
+                placeholder="Search conversations"
                 placeholderTextColor={colors.muted}
                 style={styles.searchInput}
               />
@@ -74,7 +74,10 @@ export default function ChatsScreen() {
             </View>
           ) : (
             <>
-              <Text style={styles.title}>GARDAŞ</Text>
+              <View>
+                <Text style={styles.title}>GARDAŞ</Text>
+                <Text style={styles.caption}>Messages, calls, and close contacts.</Text>
+              </View>
               <View style={styles.actions}>
                 <Pressable hitSlop={10} onPress={() => setSearching(true)}>
                   <Search color={colors.blue} size={24} />
@@ -106,14 +109,16 @@ export default function ChatsScreen() {
               <View style={styles.emptyIcon}>
                 {emptyIsFiltered ? <Search color={colors.blue} size={24} /> : <UserPlus color={colors.blue} size={24} />}
               </View>
-              <Text style={styles.emptyTitle}>{emptyIsFiltered ? "No chats found" : "Start your first chat"}</Text>
+              <Text style={styles.emptyTitle}>{emptyIsFiltered ? "No matching conversations" : "Start a private chat"}</Text>
               <Text style={styles.emptyCopy}>
-                {emptyIsFiltered ? "Try another search or switch filters." : "Search for another GARDAŞ profile and open a direct conversation."}
+                {emptyIsFiltered
+                  ? "Try a different name, message, or filter."
+                  : "Find a GARDAŞ contact and open a direct conversation."}
               </Text>
               {!emptyIsFiltered ? (
                 <View style={styles.emptyAction}>
                   <AppButton
-                    title="Find Contacts"
+                    title="Find contacts"
                     icon={<ContactRound color={colors.surface} size={18} />}
                     onPress={() => router.push("/(app)/contacts")}
                   />
@@ -151,7 +156,7 @@ const styles = StyleSheet.create({
     paddingBottom: 92
   },
   header: {
-    height: 68,
+    minHeight: 78,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between"
@@ -161,6 +166,13 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: "900",
     letterSpacing: 0
+  },
+  caption: {
+    color: colors.muted,
+    fontSize: 12.5,
+    lineHeight: 18,
+    fontWeight: "700",
+    marginTop: 2
   },
   actions: {
     flexDirection: "row",
@@ -183,6 +195,7 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.ink,
     fontSize: 15,
+    lineHeight: 20,
     fontWeight: "700"
   },
   tabs: {
@@ -197,6 +210,7 @@ const styles = StyleSheet.create({
     height: 44,
     color: colors.muted,
     fontSize: 13,
+    lineHeight: 18,
     fontWeight: "800"
   },
   activeTab: {
@@ -228,15 +242,17 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     color: colors.ink,
-    fontSize: 18,
-    fontWeight: "900"
+    fontSize: 19,
+    lineHeight: 24,
+    fontWeight: "900",
+    textAlign: "center"
   },
   emptyCopy: {
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: "700",
-    lineHeight: 19,
-    maxWidth: 250,
+    lineHeight: 20,
+    maxWidth: 270,
     textAlign: "center"
   },
   emptyAction: {

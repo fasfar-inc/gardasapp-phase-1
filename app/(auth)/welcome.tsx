@@ -1,4 +1,4 @@
-import { Image, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { Mail, Phone } from "lucide-react-native";
 import { router } from "expo-router";
 import { AppButton } from "@/components/AppButton";
@@ -11,8 +11,7 @@ export default function WelcomeScreen() {
       <View style={styles.content}>
         <View style={styles.hero}>
           <Text style={styles.logo}>GARDAŞ</Text>
-          <Text style={styles.subtitle}>Simple. Private. Secure.</Text>
-          <Text style={styles.subtitle}>Always here for you.</Text>
+          <Text style={styles.subtitle}>Private conversations with the people who matter.</Text>
           <View style={styles.illustration}>
             <View style={styles.backCard} />
             <View style={styles.chatCard}>
@@ -22,11 +21,10 @@ export default function WelcomeScreen() {
           </View>
         </View>
         <View style={styles.actions}>
-          <AppButton title="Continue with Phone Number" icon={<Phone color={colors.surface} size={20} />} onPress={() => router.push("/(auth)/phone")} />
-          <AppButton title="Continue with Email" variant="secondary" icon={<Mail color={colors.blue} size={20} />} onPress={() => router.push("/(auth)/email")} />
+          <AppButton title="Continue with phone" icon={<Phone color={colors.surface} size={20} />} onPress={() => router.push("/(auth)/phone")} />
+          <AppButton title="Continue with email" variant="secondary" icon={<Mail color={colors.blue} size={20} />} onPress={() => router.push("/(auth)/email")} />
           <Text style={styles.terms}>
-            By continuing you agree to our{" "}
-            <Text style={styles.link}>Terms of Service</Text> and <Text style={styles.link}>Privacy Policy</Text>
+            By continuing, you agree to the <Text style={styles.link}>Terms</Text> and <Text style={styles.link}>Privacy Policy</Text>.
           </Text>
         </View>
       </View>
@@ -46,15 +44,18 @@ const styles = StyleSheet.create({
   },
   logo: {
     color: colors.blue,
-    fontSize: 32,
+    fontSize: 34,
     fontWeight: "900",
     letterSpacing: 0
   },
   subtitle: {
     color: colors.slate,
-    fontSize: 14,
-    lineHeight: 21,
-    fontWeight: "600"
+    fontSize: 15,
+    lineHeight: 22,
+    fontWeight: "700",
+    marginTop: spacing.sm,
+    maxWidth: 260,
+    textAlign: "center"
   },
   illustration: {
     width: 194,
@@ -99,13 +100,12 @@ const styles = StyleSheet.create({
   terms: {
     color: colors.muted,
     textAlign: "center",
-    fontSize: 12,
-    lineHeight: 18,
+    fontSize: 12.5,
+    lineHeight: 19,
     marginTop: spacing.xl
   },
   link: {
     color: colors.blue,
-    fontWeight: "800"
+    fontWeight: "900"
   }
 });
-
